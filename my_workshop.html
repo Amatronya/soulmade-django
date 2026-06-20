@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulMade | Выставка-платформа кастомного искусства</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /*ПАНЕЛЬ УПРАВЛЕНИЯ ЦВЕТАМИ (CSS-переменные)*/
+        
+           :root {
+            /* Пресет: Midnight Gold  */
+            --main-bg: #090a0f;          /* Основной фон сайта */
+            --card-bg: #1e212c;          /* Фон карточек и блоков */
+            --accent-color: #d4af37;     /* Благородное золото (кнопки, акценты) */
+            --accent-hover: #aa8c2c;     /* Золото при наведении */
+            --text-main: #f1f5f9;        /* Основной белый текст */
+            --text-muted: #98aed6;       /* Приглушенный серый текст */
+            --border-glow: rgba(212, 175, 55, 0.15); /* Свечение границ */
+        }
+        
+        /* 
+        пресет "Nordic Forest" (Зеленый крафт) 
+        :root {
+            --main-bg: #0c1411;
+            --card-bg: #192d27;
+            --accent-color: #e2a569;
+            --accent-hover: #c98c50;
+            --text-main: #e1e5e9;
+            --text-muted: #57796f;
+            --border-glow: rgba(226, 165, 105, 0.15);
+        }
+        */
+
+        /*
+        пресет "Cyber Neon" (Неоновый кастом)
+        :root {
+            --main-bg: #050505;
+            --card-bg: #0d0d11;
+            --accent-color: #ff007f;
+            --accent-hover: #d6006a;
+            --text-main: #f1f5f9;
+            --text-muted: #a1a1b5;
+            --border-glow: rgba(255, 0, 127, 0.2);
+        }
+        */
+
+        body { background-color: var(--main-bg); color: var(--text-main); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+       
+   .text-muted { 
+       color: var(--text-muted) !important; 
+   }
+        /* Стили навигации */
+        .navbar-custom { background-color: var(--card-bg); border-bottom: 1px solid var(--border-glow); }
+        
+        /* Главный баннер (Hero) */
+        .hero-section { 
+            background: radial-gradient(circle at top right, var(--border-glow), transparent), 
+                        radial-gradient(circle at bottom left, rgba(255,255,255,0.02), transparent),
+                        var(--main-bg);
+            padding: 120px 0 80px 0; 
+            text-align: center; 
+            position: relative;
+        }
+        
+        /* Красивые градиентные акценты */
+        .text-gradient { 
+            background: linear-gradient(135deg, var(--accent-color) 0%, #fff 100%); 
+            background-clip: text;
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+        
+        /* Стили карточек изделий */
+        .card-custom { background-color: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px; transition: all 0.3s ease; height: 100%; color: var(--text-main); overflow: hidden; }
+        .card-custom:hover { transform: translateY(-8px); border-color: var(--accent-color); box-shadow: 0 12px 30px var(--border-glow); }
+        .product-img { height: 280px; object-fit: cover; }
+        
+        /* Стили карточек художников */
+        .artist-card { background-color: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.03); border-radius: 24px; padding: 25px; transition: all 0.3s ease; text-decoration: none; color: inherit; display: block; }
+        .artist-card:hover { border-color: var(--accent-color); transform: scale(1.03); box-shadow: 0 10px 25px var(--border-glow); }
+        .artist-avatar { width: 90px; height: 90px; object-fit: cover; border: 3px solid var(--accent-color); border-radius: 50%; }
+
+        /* Трекер прогресса (WIP-шкала) */
+        .wip-tracker { background: var(--card-bg); border: 1px solid var(--border-glow); border-radius: 24px; padding: 40px; margin-bottom: 60px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .step-progressbar { display: flex; justify-content: space-between; position: relative; list-style: none; padding: 0; margin-top: 40px; }
+        .step-progressbar::before { content: ''; position: absolute; top: 15px; left: 5%; width: 90%; height: 4px; background-color: #1e293b; z-index: 1; }
+        .step-item { position: relative; z-index: 2; text-align: center; width: 25%; font-size: 0.9rem; }
+        .step-item::before { content: '○'; display: block; width: 34px; height: 34px; background-color: var(--card-bg); border: 4px solid #1e293b; border-radius: 50%; margin: 0 auto 12px auto; text-align: center; line-height: 26px; color: var(--text-muted); font-weight: bold; }
+        .step-item.active::before { content: '✓'; border-color: var(--accent-color); background-color: var(--accent-color); color: var(--main-bg); line-height: 24px; }
+        .step-item.active { color: var(--accent-color); font-weight: 600; }
+
+        .btn-purple { background: var(--accent-color); border: none; color: var(--main-bg) !important; border-radius: 30px; padding: 10px 28px; font-weight: 700; transition: 0.3s; }
+        .btn-purple:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-warning-custom { background-color: var(--accent-color); color: var(--main-bg) !important; font-weight: 700; border-radius: 30px; transition: 0.3s; }
+        .btn-warning-custom:hover { background-color: var(--accent-hover); }
+    </style>
+</head>
+<body>
+
+    <!-- Меню навигации -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top px-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="/"><i class="fa-solid fa-wand-magic-sparkles text-gradient me-2"></i>SoulMade</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"></button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <div class="d-flex align-items-center gap-3">
+                    <a href="#gallery" class="nav-link text-light me-3">Галерея</a>
+                    <a href="#artists" class="nav-link text-light me-3">Авторы</a>
+                    <a href="#tracker" class="nav-link text-light me-3">Отследить заказ</a>
+                    
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'dashboard' %}" class="btn btn-warning-custom rounded-pill px-4 btn-sm"><i class="fa-solid fa-palette me-2"></i>Моя студия автора</a>
+                        <a href="{% url 'logout' %}" class="btn btn-outline-danger rounded-pill px-3 btn-sm">Выйти</a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-outline-light rounded-pill px-4 btn-sm">Вход для авторов</a>
+                        <a href="{% url 'register' %}" class="btn btn-warning-custom rounded-pill px-4 btn-sm">Стать автором</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Главный экран (Hero) -->
+    <div class="hero-section">
+        <div class="container">
+            <h1 class="display-3 fw-bold mt-4">Место, где рождается <span class="text-gradient">искусство</span></h1>
+            <p class="lead fs-4 text-muted mx-auto my-4" style="max-width: 800px;">
+                Исследуйте уникальные кастомные изделия от независимых авторов, заказывайте персонализированный арт и наблюдайте за каждым этапом его создания в реальном времени.
+            </p>
+            
+            <!-- Поиск/Мониторинг заказов -->
+            <div class="row justify-content-center mt-5">
+                <div class="col-md-7 bg-dark bg-opacity-40 p-4 rounded-4 shadow-lg border border-secondary border-opacity-30">
+                    <h5 class="mb-3 text-gradient"><i class="fa-solid fa-magnifying-glass me-2"></i> Мониторинг процесса изготовления (WIP-трекер)</h5>
+                    <form method="GET" action="/#tracker">
+                        <div class="input-group">
+                            <input type="text" name="track_phone" class="form-control bg-dark text-light border-secondary" placeholder="Введите ваш номер телефона или ник Telegram..." value="{{ search_phone|default:'' }}" required>
+                            <button class="btn btn-warning-custom px-4" type="submit">Найти мой заказ</button>
+                        </div>
+                    </form>
+                    <div class="form-text text-muted mt-2">После оформления заказа мастер обновляет стадии работы в своей панели, а вы видите прогресс здесь.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Контейнер для вывода результатов WIP-трекинга -->
+    <div class="container" id="tracker">
+        {% if search_phone %}
+        <div class="wip-tracker">
+            <h3 class="text-center text-gradient mb-4">Статус выполнения ваших кастом-заказов</h3>
+            {% if tracked_orders %}
+                {% for order in tracked_orders %}
+                <div class="border-bottom border-secondary pb-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="m-0">Проект: <strong>{{ order.product.title }}</strong> (от {{ order.product.artist.name }})</h5>
+                        <span class="badge px-3 py-2 rounded-pill text-dark" style="background-color: var(--accent-color);">{{ order.get_status_display }}</span>
+                    </div>
+                    
+                    <ul class="step-progressbar">
+                        <li class="step-item {% if order.status == 'sketch' or order.status == 'process' or order.status == 'final' or order.status == 'delivered' %}active{% endif %}">Эскиз<br><small class="text-muted">Концепт утвержден</small></li>
+                        <li class="step-item {% if order.status == 'process' or order.status == 'final' or order.status == 'delivered' %}active{% endif %}">Детализация<br><small class="text-muted">Нанесение рисунка</small></li>
+                        <li class="step-item {% if order.status == 'final' or order.status == 'delivered' %}active{% endif %}">Финал<br><small class="text-muted">Лакировка / Запекание</small></li>
+                        <li class="step-item {% if order.status == 'delivered' %}active{% endif %}">В портфолио<br><small class="text-muted">Доставлен владельцу</small></li>
+                    </ul>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-center text-muted m-0"><i class="fa-solid fa-circle-exclamation me-2 text-danger"></i> Заказов с таким контактом не найдено. Пожалуйста, проверьте правильность ввода.</p>
+            {% endif %}
+            <div class="text-center mt-3">
+                <a href="/" class="btn btn-sm btn-outline-secondary rounded-pill">Сбросить поиск</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="container py-5" id="gallery">
+        <!-- Блок красивых изделий -->
+        <h2 class="text-center mb-5 fw-bold fs-1">Экспозиция работ</h2>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            
+            {% for product in products %}
+            <div class="col">
+                <div class="card card-custom">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top product-img" alt="{{ product.title }}">
+                    {% endif %}
+                    <div class="card-body d-flex flex-column p-4">
+                        <div class="mb-3">
+                            <a href="{% url 'artist_detail' product.artist.id %}" class="badge bg-secondary bg-opacity-20 text-warning text-decoration-none px-3 py-2 rounded-pill">
+                                <i class="fa-solid fa-user-pen me-1"></i> {{ product.artist.name }}
+                            </a>
+                        </div>
+                        <h4 class="card-title fw-bold text-light mb-2">{{ product.title }}</h4>
+                        <p class="card-text text-muted flex-grow-1" style="font-size: 0.95rem; line-height: 1.6;">{{ product.description }}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <span class="fs-3 fw-bold text-gradient">{{ product.price }} ₽</span>
+                            <button class="btn btn-purple" data-bs-toggle="modal" data-bs-target="#orderModal{{ product.id }}">
+                                Сделать заказ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Окно оформления заказа -->
+            <div class="modal fade text-dark" id="orderModal{{ product.id }}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content" style="border-radius: 24px; overflow: hidden; border: none;">
+                        <div class="modal-header bg-dark text-light border-secondary">
+                            <h5 class="modal-title fw-bold"><i class="fa-solid fa-circle-info text-warning me-2"></i>Оформление кастом-заказа</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="modal-body p-4 bg-light">
+                                <p class="fs-5">Вы заказываете уникальную работу: <strong class="text-primary">{{ product.title }}</strong></p>
+                                <p class="text-muted small">Художник-исполнитель: <strong>{{ product.artist.name }}</strong></p>
+                                <input type="hidden" name="product_id" value="{{ product.id }}">
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Ваше имя</label>
+                                    <input type="text" name="name" class="form-control rounded-3" required placeholder="Иван Иванов">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Телефон или Telegram</label>
+                                    <input type="text" name="phone" class="form-control rounded-3" required placeholder="@username или +7...">
+                                    <div class="form-text">Обязательно запомните этот контакт! По нему вы сможете отслеживать стадии готовности прямо на главной странице.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Ваши пожелания к кастомизации (размер, цвета, детали)</label>
+                                    <textarea name="comment" class="form-control rounded-3" rows="3" placeholder="Например: Хочу этот рисунок на черном худи размера М..."></textarea>
+                                </div>
+                            </div>
+                            <div class="modal-footer bg-light border-0">
+                                <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Отмена</button>
+                                <button type="submit" class="btn btn-purple px-4">Запустить проект</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <p class="lead text-muted"><i class="fa-regular fa-folder-open me-2 fs-2 d-block mb-3"></i> Галерея пока пуста. Авторы ещё не опубликовали свои работы.</p>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <!-- Раздел наших художников -->
+    <div class="container py-5 border-top border-secondary border-opacity-20" id="artists">
+        <h2 class="text-center mb-5 fw-bold fs-1">Наши Творцы</h2>
+        <div class="row row-cols-1 row-cols-md-4 g-4 justify-content-center">
+            {% for artist in artists %}
+            <div class="col">
+                <a href="{% url 'artist_detail' artist.id %}" class="artist-card">
+                    <div class="text-center h-100">
+                        {% if artist.avatar %}
+                            <img src="{{ artist.avatar.url }}" class="artist-avatar mb-3" alt="{{ artist.name }}">
+                        {% else %}
+                            <div class="artist-avatar bg-secondary d-flex align-items-center justify-content-center mx-auto mb-3">
+                                <span class="fs-2 text-white">🎨</span>
+                            </div>
+                        {% endif %}
+                        <h4 class="fw-bold text-warning mb-2">{{ artist.name }}</h4>
+                        <p class="text-muted small m-0">{{ artist.bio|truncatechars:100 }}</p>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-4">
+                <p class="text-muted">На платформе пока нет зарегистрированных художников.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="text-center text-muted py-5 mt-5 border-top border-secondary border-opacity-20" style="background-color: #080b12;">
+        <p class="m-0">&copy; 2026 SoulMade Ecosystem. Создано на Django. Все права защищены.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

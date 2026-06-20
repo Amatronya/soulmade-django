@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход для авторов | SoulMade</title>
+    <link href="[https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css](https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css)" rel="stylesheet">
+    <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css)">
+    <style>
+        /* Палитра Midnight Gold */
+        :root {
+            --main-bg: #0b0c10;
+            --card-bg: #13151d;
+            --accent-color: #dfba6b;
+            --accent-hover: #c5a052;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-glow: rgba(223, 186, 107, 0.12);
+        }
+
+        body { 
+            background-color: var(--main-bg); 
+            color: var(--text-main); 
+            font-family: 'Segoe UI', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .text-muted { color: var(--text-muted) !important; }
+
+        .auth-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .text-gradient { 
+            background: linear-gradient(135deg, var(--accent-color) 0%, #fff 100%); 
+            background-clip: text;
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+
+        /* Стилизация полей формы авторизации */
+        form p {
+            margin-bottom: 20px;
+        }
+        form label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            display: block;
+        }
+        form input[type="text"], 
+        form input[type="password"] {
+            background-color: #1a1d26 !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            color: var(--text-main) !important;
+            border-radius: 12px !important;
+            padding: 10px 15px !important;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        form input:focus {
+            border-color: var(--accent-color) !important;
+            box-shadow: 0 0 10px var(--border-glow) !important;
+            outline: none;
+        }
+
+        .btn-warning-custom { 
+            background-color: var(--accent-color); 
+            color: var(--main-bg) !important; 
+            font-weight: 700; 
+            border-radius: 30px; 
+            padding: 12px;
+            transition: 0.3s;
+            border: none;
+        }
+        .btn-warning-custom:hover { 
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5 col-lg-4">
+                <div class="text-center mb-4">
+                    <a class="text-decoration-none fs-2 fw-bold text-gradient" href="/"><i class="fa-solid fa-wand-magic-sparkles me-2"></i>SoulMade</a>
+                </div>
+                
+                <div class="auth-card">
+                    <h3 class="text-center fw-bold mb-4">Вход в Студию</h3>
+                    
+                    <form method="POST">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        
+                        <button type="submit" class="btn btn-warning-custom w-100 mt-3 fw-bold">Открыть мастерскую</button>
+                    </form>
+                    
+                    <p class="text-center mt-4 mb-0 text-muted small">
+                        Ещё нет аккаунта? <a href="{% url 'register' %}" style="color: var(--accent-color); text-decoration: none; font-weight: 600;">Стать автором</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="[https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js](https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js)"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация художника | SoulMade</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Палитра Midnight Gold для гармонии всего сайта */
+        :root {
+            --main-bg: #0b0c10;
+            --card-bg: #13151d;
+            --accent-color: #dfba6b;     /* Теплое золото */
+            --accent-hover: #c5a052;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;       /* Мягкий читаемый серый */
+            --border-glow: rgba(223, 186, 107, 0.12);
+        }
+
+        body { 
+            background-color: var(--main-bg); 
+            color: var(--text-main); 
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .text-muted { color: var(--text-muted) !important; }
+
+        .auth-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Красивые градиентные акценты */
+        .text-gradient { 
+            background: linear-gradient(135deg, var(--accent-color) 0%, #fff 100%); 
+            background-clip: text;
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+
+        /* Стилизация полей ввода Django Form */
+        form p {
+            margin-bottom: 20px;
+        }
+        form label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            display: block;
+        }
+        /* Стилизуем абсолютно все инпуты внутри формы */
+        form input[type="text"], 
+        form input[type="password"], 
+        form input[type="email"], 
+        form textarea,
+        form input[type="file"] {
+            background-color: #1a1d26 !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            color: var(--text-main) !important;
+            border-radius: 12px !important;
+            padding: 10px 15px !important;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        form input:focus, form textarea:focus {
+            border-color: var(--accent-color) !important;
+            box-shadow: 0 0 10px var(--border-glow) !important;
+            outline: none;
+        }
+        /* Вспомогательный текст под полями */
+        .helptext {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .btn-warning-custom { 
+            background-color: var(--accent-color); 
+            color: var(--main-bg) !important; 
+            font-weight: 700; 
+            border-radius: 30px; 
+            padding: 12px;
+            transition: 0.3s;
+            border: none;
+        }
+        .btn-warning-custom:hover { 
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-6">
+                <div class="text-center mb-4">
+                    <a class="text-decoration-none fs-2 fw-bold text-gradient" href="/"><i class="fa-solid fa-wand-magic-sparkles me-2"></i>SoulMade</a>
+                </div>
+                
+                <div class="auth-card">
+                    <h3 class="text-center fw-bold mb-4">Регистрация нового автора</h3>
+                    
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <h5 class="fw-bold mb-3" style="color: var(--accent-color);"><i class="fa-regular fa-id-card me-2"></i>Данные для входа в кабинет</h5>
+                        {{ user_form.as_p }}
+                        
+                        <hr class="my-4" style="border-color: rgba(255,255,255,0.08);">
+                        
+                        <h5 class="fw-bold mb-3" style="color: var(--accent-color);"><i class="fa-solid fa-signature me-2"></i>Публичный профиль создателя</h5>
+                        {{ profile_form.as_p }}
+                        
+                        <button type="submit" class="btn btn-warning-custom w-100 mt-4 fw-bold">Зарегистрироваться и открыть Студию</button>
+                    </form>
+                    
+                    <p class="text-center mt-4 mb-0 text-muted">
+                        Уже зарегистрированы? <a href="{% url 'login' %}" style="color: var(--accent-color); text-decoration: none; font-weight: 600;">Войти в панель</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
